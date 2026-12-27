@@ -4,7 +4,8 @@ DDL Script: Create Gold Layer
 ===============================================================================
 Script Purpose:
     This script creates the objects in the 'gold' schema, dropping existing ones
-    if they already exist. All are views except dim_date, which is a table. The Gold layer is a star schema built from Silver:
+    if they already exist. Dimensions are tables; facts and aggregates are views.
+    Re-run this script after reloading Silver. The Gold layer is a star schema built from Silver:
       Dimensions : dim_date, dim_country, dim_fuel_type, dim_chokepoint
       Facts      : fact_pump_price, fact_brent_price, fact_chokepoint_transit
       Aggregates : agg_weekly_shock, agg_country_impact
@@ -85,7 +86,7 @@ FROM weeks;
 GO
 
 -- ============================================================================
--- Dimension: gold.dim_country
+-- Dimension: gold.dim_country  (a TABLE, so fact views can join to it quickly)
 -- ============================================================================
 IF OBJECT_ID('gold.dim_country', 'V') IS NOT NULL
     DROP VIEW gold.dim_country;
@@ -93,7 +94,6 @@ IF OBJECT_ID('gold.dim_country', 'U') IS NOT NULL
     DROP TABLE gold.dim_country;
 GO
 
-CREATE VIEW gold.dim_country AS
 SELECT
     ROW_NUMBER() OVER (ORDER BY country) AS country_key,
     country AS country_code,
@@ -116,11 +116,14 @@ SELECT
         ELSE 'Unknown'
     END AS country_name,
     is_aggregate
+INTO gold.dim_country
 FROM (SELECT DISTINCT country, is_aggregate FROM silver.eu_oil_bulletin) AS c;
+
+CREATE UNIQUE CLUSTERED INDEX ux_dim_country ON gold.dim_country (country_key);
 GO
 
 -- ============================================================================
--- Dimension: gold.dim_fuel_type
+-- Dimension: gold.dim_fuel_type  (a TABLE, so fact views can join to it quickly)
 -- ============================================================================
 IF OBJECT_ID('gold.dim_fuel_type', 'V') IS NOT NULL
     DROP VIEW gold.dim_fuel_type;
@@ -128,7 +131,6 @@ IF OBJECT_ID('gold.dim_fuel_type', 'U') IS NOT NULL
     DROP TABLE gold.dim_fuel_type;
 GO
 
-CREATE VIEW gold.dim_fuel_type AS
 SELECT
     ROW_NUMBER() OVER (ORDER BY fuel_type) AS fuel_type_key,
     fuel_type AS fuel_code,
@@ -140,11 +142,14 @@ SELECT
         WHEN 'lpg'         THEN 'LPG'
         ELSE 'Unknown'
     END AS fuel_name
+INTO gold.dim_fuel_type
 FROM (SELECT DISTINCT fuel_type FROM silver.eu_oil_bulletin) AS f;
+
+CREATE UNIQUE CLUSTERED INDEX ux_dim_fuel_type ON gold.dim_fuel_type (fuel_type_key);
 GO
 
 -- ============================================================================
--- Dimension: gold.dim_chokepoint
+-- Dimension: gold.dim_chokepoint  (a TABLE, so fact views can join to it quickly)
 -- ============================================================================
 IF OBJECT_ID('gold.dim_chokepoint', 'V') IS NOT NULL
     DROP VIEW gold.dim_chokepoint;
@@ -152,12 +157,14 @@ IF OBJECT_ID('gold.dim_chokepoint', 'U') IS NOT NULL
     DROP TABLE gold.dim_chokepoint;
 GO
 
-CREATE VIEW gold.dim_chokepoint AS
 SELECT
     ROW_NUMBER() OVER (ORDER BY portid) AS chokepoint_key,
     portid   AS chokepoint_id,
     portname AS chokepoint_name
+INTO gold.dim_chokepoint
 FROM (SELECT DISTINCT portid, portname FROM silver.portwatch_chokepoint_transits) AS p;
+
+CREATE UNIQUE CLUSTERED INDEX ux_dim_chokepoint ON gold.dim_chokepoint (chokepoint_key);
 GO
 
 -- ============================================================================
