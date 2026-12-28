@@ -20,6 +20,9 @@ This project uses SQL to follow the 2026 crisis from the Strait of Hormuz to Eur
 | **Cost** | A 100-truck fleet in Denmark pays about €229,000 more per month for diesel. |
 | **Recovery** | Poland has recovered the most, giving back 43% of its diesel price rise. |
 | **History** | EU diesel rose 42%, more than in 2008 (21%) or 2022 (34%). |
+| **Two waves** | Oil jumped in spring, fell back in June and climbed again. |
+| **Sticky price** | When oil was back near $70, EU diesel was still 9% more expensive than before. |
+| **Diesel vs petrol** | Diesel rose more than petrol in 26 of 27 EU countries. |
 
 *"Before the shock" means the average from 5 January to 1 March 2026. Tanker data runs to 20 December, oil data to 22 December and pump prices to 26 October 2026. The fleet example assumes 3,000 litres per truck per month and compares the latest price with the price before the shock.*
 
@@ -39,7 +42,7 @@ Europe felt it in everyday prices: in the countries that use the euro, [annual i
 
 To put 2026 in context, I compare it with three earlier shocks: the 1990 Gulf War, the 2008 oil price spike and Russia's invasion of Ukraine in 2022.
 
-## The ten questions
+## The thirteen questions
 
 | # | Question |
 |---|---|
@@ -53,6 +56,9 @@ To put 2026 in context, I compare it with three earlier shocks: the 1990 Gulf Wa
 | 8 | How far have oil, fuel prices and traffic moved from their worst point? |
 | 9 | How does 2026 compare with earlier crises? |
 | 10 | What happened to fuel prices in one country in one year? |
+| 11 | How did oil and EU diesel prices move month by month in 2026? |
+| 12 | When oil fell back, how much more expensive was diesel still? |
+| 13 | Where did diesel rise more than petrol? |
 
 ---
 
@@ -94,7 +100,7 @@ The warehouse follows the medallion architecture in SQL Server.
 │   ├── bronze/    Load the raw data
 │   ├── silver/    Clean and standardise
 │   ├── gold/      Build the star schema
-│   └── analytics/ Answer the ten questions
+│   └── analytics/ Answer the thirteen questions
 └── tests/         Data quality checks
 ```
 
