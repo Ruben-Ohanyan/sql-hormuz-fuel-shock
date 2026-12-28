@@ -1,100 +1,133 @@
 # From Hormuz to the Pump: Europe's 2026 Fuel Price Shock
 
-A SQL Server data warehouse and analytics project on how the 2026 Strait of Hormuz disruption reached European fuel prices.
+**How did a shipping crisis thousands of kilometres away reach the fuel pump in Europe?**
 
-> **Status:** 🚧 In progress. Findings and visuals will be added as the project develops.
+This project uses SQL to follow the 2026 crisis from the Strait of Hormuz to Europe's fuel pumps.
 
----
-
-## The question
-
-How did the collapse in Strait of Hormuz tanker traffic show up in oil prices, and then in what European drivers paid at the pump?
-
----
-
-## Data architecture
-
-The warehouse follows the medallion architecture:
-
-```
-CSV files  →  Bronze  →  Silver  →  Gold  →  Power BI / SQL analysis
-```
-
-| Layer | Object type | Purpose |
-| --- | --- | --- |
-| **Bronze** | Tables | Raw data, loaded as is from the CSV files |
-| **Silver** | Tables | Cleaned and standardised data |
-| **Gold** | Views | Star schema and aggregate views for reporting |
-
----
-
-## Datasets
-
-| File | Content | Frequency | Coverage |
-| --- | --- | --- | --- |
-| `Daily_Chokepoints_Data.csv` | Vessel traffic at 28 maritime chokepoints | Daily | 2019 to 2026 |
-| `brent_daily.csv` | Brent crude price | Trading days | 1987 to 2026 |
-| `eu_oil_bulletin.csv` | European fuel pump prices | Weekly | 2005 to 2026 |
-
----
-
-## Project scope
-
-### Data engineering
-
-- Load the three CSV files into SQL Server
-- Clean and standardise the data
-- Integrate the sources into a star schema
-- Test data quality
-- Document the data model and data catalog
-
-### Data analysis
-
-- **Shipping disruption:** how far did Hormuz tanker traffic fall, and has it recovered?
-- **Oil market:** how much and how fast did Brent rise?
-- **Pump prices:** which countries and fuels rose most?
-- **Transmission:** how long did Brent moves take to reach the pump?
-- **History:** how does 2026 compare with the 2008 and 2022 price spikes?
+![From Hormuz to the Pump: the 2026 shock in three steps](docs/hormuz_to_pump.png)
 
 ---
 
 ## Key findings
 
-_To be added after the analysis._
+| | Finding |
+|---|---|
+| **Shipping** | Tanker traffic through Hormuz fell by 94%, from about 37 tankers a day to about 2. |
+| **Oil** | Brent crude peaked at $138 a barrel on 7 April, double its level before the shock. |
+| **Speed** | In 8 EU countries, diesel was 20% more expensive within the week starting 9 March. |
+| **Records** | 24 of 27 EU countries paid their highest diesel price since at least 2005. |
+| **Home heating** | Heating oil more than doubled in Lithuania, Belgium and Croatia. |
+| **Cost** | A 100-truck fleet in Denmark pays about €229,000 more per month for diesel. |
+| **Recovery** | Poland has recovered the most, giving back 43% of its diesel price rise. |
+| **History** | EU diesel rose 42%, more than in 2008 (21%) or 2022 (34%). |
+
+*"Before the shock" means the average from 5 January to 1 March 2026. Tanker data runs to 20 December, oil data to 22 December and pump prices to 26 October 2026. The fleet example assumes 3,000 litres per truck per month and compares the latest price with the price before the shock.*
 
 ---
+
+The full story behind each number is in the [findings](docs/findings.md). New to some of the terms? See the [glossary](docs/glossary.md).
+
+## Why it matters
+
+Fuel prices shape the cost of driving to work, heating a home and moving almost everything we buy. When supply is disrupted, not every country feels it equally. This project shows who was hit, how fast, and who is recovering.
+
+## Background
+
+The Strait of Hormuz is a narrow sea passage between Iran and Oman. In 2024, it carried the equivalent of [about 20% of the world's oil consumption](https://www.eia.gov/todayinenergy/detail.php?id=65504). After [Israel and the United States launched air strikes on Iran on 28 February 2026](https://commonslibrary.parliament.uk/research-briefings/cbp-10637/), Iran responded in part by closing the strait.
+
+Europe felt it in everyday prices: in the countries that use the euro, [annual inflation reached 3.8% in September 2026](https://www.ecb.europa.eu/press/economic-bulletin/html/eb202607.en.html), mainly because energy had become more expensive.
+
+To put 2026 in context, I compare it with three earlier shocks: the 1990 Gulf War, the 2008 oil price spike and Russia's invasion of Ukraine in 2022.
+
+## The ten questions
+
+| # | Question |
+|---|---|
+| 1 | How many fewer tankers pass the Strait of Hormuz each day? |
+| 2 | How high did the oil price go? |
+| 3 | In which EU countries did diesel become 20% more expensive first? |
+| 4 | Where did diesel reach its highest price ever? |
+| 5 | Where did heating oil become much more expensive, or even double? |
+| 6 | How much extra does a 100-truck fleet pay per month? |
+| 7 | Where has the diesel price come down the most? |
+| 8 | How far have oil, fuel prices and traffic moved from their worst point? |
+| 9 | How does 2026 compare with earlier crises? |
+| 10 | What happened to fuel prices in one country in one year? |
+
+---
+
+## How it works
+
+The warehouse follows the medallion architecture in SQL Server.
+
+![High-level architecture](docs/data_architecture.png)
+
+| Layer | What happens there |
+|---|---|
+| **Bronze** | The raw CSV files are loaded as they are. |
+| **Silver** | The data is cleaned, standardised and checked. |
+| **Gold** | The data is modelled as a star schema: dimension tables, fact views and aggregate views. |
+
+## Data
+
+| Source | What it shows | Frequency | From |
+|---|---|---|---|
+| [IMF PortWatch](https://portwatch.imf.org) | Ship traffic through 28 chokepoints | Daily | 2019 |
+| [Brent crude prices (U.S. EIA)](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=rbrte&f=d) | Oil price in US dollars | Trading days | 1987 |
+| [EU Weekly Oil Bulletin](https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en) | Pump prices in euros | Weekly | 2005 |
+
+## Documentation
+
+- [Findings](docs/findings.md)
+- [Project requirements](docs/Project%20Requirements.pdf)
+- [Data flow](docs/data_flow.png) and [data integration](docs/data_integration.png)
+- [Data model](docs/data_model.png) and [data layers](docs/data_layers.pdf)
+- [Data catalog](docs/data_catalog.md) and [naming conventions](docs/naming_conventions.md)
+- [Glossary](docs/glossary.md): plain-English explanations of the terms used here
 
 ## Repository structure
 
 ```
-hormuz-to-pump/
-├── datasets/           # Source CSV files
-├── docs/               # Requirements, diagrams and data catalog
+├── datasets/      Source CSV files
+├── docs/          Requirements, diagrams, catalog and glossary
 ├── scripts/
-│   ├── bronze/         # Load raw data
-│   ├── silver/         # Clean and transform
-│   ├── gold/           # Build the analytical model
-│   └── analytics/      # Analysis queries
-├── tests/              # Data quality checks
-└── README.md
+│   ├── bronze/    Load the raw data
+│   ├── silver/    Clean and standardise
+│   ├── gold/      Build the star schema
+│   └── analytics/ Answer the ten questions
+└── tests/         Data quality checks
 ```
 
----
+## Run it yourself
 
-## Tools
+You need SQL Server and SQL Server Management Studio.
 
-- SQL Server and SQL Server Management Studio
-- Power BI
-- Git and GitHub
+1. Run `scripts/init_database.sql`. **It drops and recreates the `hormuz_to_pump` database.**
+2. In `proc_load_bronze.sql`, change the file paths to where you saved the CSV files.
+3. Run the Bronze scripts, then `EXEC bronze.load_bronze;`
+4. Run the Silver scripts, then `EXEC silver.load_silver;`
+5. Run `ddl_gold.sql`.
+6. Run the quality checks in `tests/`.
+7. Run `00_setup.sql` in `scripts/analytics/`, then any question file.
 
----
+## Who might find this useful
 
-## Limitations
+- **Fleet and logistics managers** tracking fuel costs
+- **Energy and market analysts** studying how fast a shock travels
+- **Policy and consumer groups** comparing the impact between countries
 
-Timing and correlation do not prove cause. Pump prices also reflect taxes, exchange rates and government measures, which these datasets do not include.
+## Good to know
 
----
+This analysis shows what happened and when. It does not prove why each price moved: taxes, exchange rates and government measures also play a part, and they are not in this data.
+
+## Get in touch
+
+Questions and feedback are very welcome. You can find me on [LinkedIn](https://www.linkedin.com/in/rubenohanyan).
+
+## License
+
+The code is available under the [MIT License](LICENSE). The datasets belong to their original publishers.
 
 ## About me
 
-Hi, I'm **Ruben**. I'm building this project to practise data warehousing and analytics with SQL.
+I'm Ruben Ohanyan, a data analyst who likes finding the story inside the numbers. I built this project to explore what data can tell us about a crisis we are living through.
