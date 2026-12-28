@@ -1,11 +1,18 @@
 # Data Catalog for Gold Layer
 
 ## Overview
-The Gold Layer is the business-level data representation, structured to support analysis of how the 2026 Strait of Hormuz disruption reached European fuel prices. It consists of **dimension tables**, **fact views** and **aggregate views**.
+The Gold Layer is the business-level data representation, structured to support analysis of how the 2026 Strait of Hormuz disruption reached European fuel prices. It consists of **dimension tables**, **fact views** and **aggregate views**, built by `ddl_gold.sql`.
+
+| Category | Stored as | Objects |
+|---|---|---|
+| Dimensions | Tables | `dim_date`, `dim_country`, `dim_fuel_type`, `dim_chokepoint` |
+| Facts | Views | `fact_pump_price`, `fact_brent_price`, `fact_chokepoint_transit` |
+| Aggregates | Views | `agg_weekly_shock`, `agg_country_impact` |
 
 ---
 
 ### 1. **gold.dim_date**
+- **Object type:** Table
 - **Purpose:** A calendar with one row per day, used to group data by week, month, year and period.
 - **Columns:**
 
@@ -21,6 +28,7 @@ The Gold Layer is the business-level data representation, structured to support 
 ---
 
 ### 2. **gold.dim_country**
+- **Object type:** Table
 - **Purpose:** Lists the countries and EU totals found in the fuel price data.
 - **Columns:**
 
@@ -34,6 +42,7 @@ The Gold Layer is the business-level data representation, structured to support 
 ---
 
 ### 3. **gold.dim_fuel_type**
+- **Object type:** Table
 - **Purpose:** Lists the fuel types.
 - **Columns:**
 
@@ -46,6 +55,7 @@ The Gold Layer is the business-level data representation, structured to support 
 ---
 
 ### 4. **gold.dim_chokepoint**
+- **Object type:** Table
 - **Purpose:** Lists the 28 shipping chokepoints.
 - **Columns:**
 
@@ -58,6 +68,7 @@ The Gold Layer is the business-level data representation, structured to support 
 ---
 
 ### 5. **gold.fact_pump_price**
+- **Object type:** View
 - **Purpose:** Weekly fuel prices. One row per week, country and fuel type.
 - **Columns:**
 
@@ -73,6 +84,7 @@ The Gold Layer is the business-level data representation, structured to support 
 ---
 
 ### 6. **gold.fact_brent_price**
+- **Object type:** View
 - **Purpose:** Daily Brent crude prices. One row per trading day.
 - **Columns:**
 
@@ -86,6 +98,7 @@ The Gold Layer is the business-level data representation, structured to support 
 ---
 
 ### 7. **gold.fact_chokepoint_transit**
+- **Object type:** View
 - **Purpose:** Daily ship traffic. One row per day and chokepoint.
 - **Columns:**
 
@@ -102,6 +115,7 @@ The Gold Layer is the business-level data representation, structured to support 
 ---
 
 ### 8. **gold.agg_weekly_shock**
+- **Object type:** View
 - **Purpose:** Puts shipping, oil and EU fuel prices side by side. One row per week from 2019-01-07.
 - **Columns:**
 
@@ -120,6 +134,7 @@ The Gold Layer is the business-level data representation, structured to support 
 ---
 
 ### 9. **gold.agg_country_impact**
+- **Object type:** View
 - **Purpose:** Summarises the price change for each country and fuel type.
 - **Columns:**
 
