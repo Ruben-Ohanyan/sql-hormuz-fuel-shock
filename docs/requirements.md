@@ -61,9 +61,12 @@ Measure how fast and how unevenly the Hormuz disruption reached European fuel pr
 | 8 | Today | How far have oil, EU fuel prices and Hormuz traffic moved from their worst point? |
 | 9 | History | How does the 2026 shock compare with earlier crises for world oil and EU diesel prices? |
 | 10 | Country report | What happened to fuel prices in one EU country in one year? |
+| 11 | Two waves | How did oil and EU diesel prices move month by month in 2026? |
+| 12 | Sticky price | When oil fell back to its lowest, how much more expensive was EU diesel still? |
+| 13 | Diesel and petrol | In which EU countries did diesel rise more than petrol? |
 
 ### Deliverables
-Ten analysis queries, one function, one stored procedure and a short summary of findings.
+Thirteen analysis queries, one function, one stored procedure and a short summary of findings.
 
 ### Limits
 The data shows what happened and when. It does not prove why prices moved.
