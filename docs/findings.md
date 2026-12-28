@@ -22,15 +22,36 @@ In the week of 9 March, diesel was already **20% more expensive** than before th
 
 The pace was not the same everywhere. Hungary crossed the 20% line only in August, and Malta's price did not move at all.
 
-The EU average tells a slower story too. Oil peaked in early April, but EU diesel reached its highest point almost six months later, on **28 September**.
+## 4. It came in two waves
 
-## 4. Records fell
+Oil jumped in spring, fell back to about **$70** in late June, then climbed again. EU diesel followed both waves and reached its highest price in the second one, on **28 September**.
+
+| Month | Brent, $ a barrel | EU diesel, € a litre |
+|---|---|---|
+| February | 71 | 1.59 |
+| April | 117 | 2.05 |
+| June | 83 | 1.79 |
+| September | 118 | 2.18 |
+
+*Monthly averages of weekly values.*
+
+## 5. Oil came back, diesel did not
+
+In the week of 29 June, Brent averaged **$69.70**, close to the $68.86 before the shock. EU diesel was still **€1.72**, or **9% more** than before.
+
+## 6. Diesel was hit harder than petrol
+
+At its peak, EU diesel was **42%** above its starting price, and petrol **30%**. Diesel rose more in **26 of 27 countries**. Malta was the exception, where neither price moved.
+
+The gap was widest in **Estonia**, where diesel rose 61% and petrol 36%.
+
+## 7. Records fell
 
 **24 of 27 EU countries** paid their highest diesel price since at least 2005. The exceptions were Sweden, Spain and Malta.
 
 The Netherlands beat its old record by **€0.37 a litre**, and Poland by **€0.35**.
 
-## 5. Homes felt it too
+## 8. Homes felt it too
 
 The shock did not stop at the road. In **Lithuania, Belgium and Croatia**, heating oil more than **doubled**.
 
@@ -42,7 +63,7 @@ The shock did not stop at the road. In **Lithuania, Belgium and Croatia**, heati
 
 *24 countries have heating oil data.*
 
-## 6. What it means for a business
+## 9. What it means for a business
 
 Picture a company with **100 trucks**, each using 3,000 litres of diesel a month.
 
@@ -57,7 +78,7 @@ The same fleet pays about twice as much extra in Denmark as in Poland.
 
 *Latest prices (26 October) compared with prices before the shock.*
 
-## 7. Recovery has been slow and uneven
+## 10. Recovery has been slow and uneven
 
 Prices have started to come down, but most countries have a long way to go.
 
@@ -67,7 +88,7 @@ Prices have started to come down, but most countries have a long way to go.
 
 Oil has moved faster. By 22 December, Brent was **33% below its peak**. By 26 October, EU diesel was only **4% below** its own.
 
-## 8. How it compares with earlier shocks
+## 11. How it compares with earlier shocks
 
 | Shock | What happened | Oil rise | EU diesel rise |
 |---|---|---|---|
@@ -78,7 +99,7 @@ Oil has moved faster. By 22 December, Brent was **33% below its peak**. By 26 Oc
 
 In percentage terms, 1990 was a sharper oil shock. In dollars, 2026 was the largest of the four, at **$69 a barrel**. For EU diesel, it was the steepest of the three shocks with data.
 
-## 9. One country up close: Germany
+## 12. One country up close: Germany
 
 Latest 2026 prices compared with the January average:
 
@@ -93,9 +114,9 @@ Filling a 50-litre tank with diesel costs about **€31 more**. The same report 
 
 ## What I take from this
 
-- **One narrow route matters.** A disruption far away reached European pumps within days.
-- **An EU average hides a lot.** Countries differed widely in how fast prices rose and how far they came back.
-- **Prices rise faster than they fall**, at least so far in this data.
+- **One peak does not tell the story.** The shock came in two waves.
+- **A cheaper barrel did not mean the old pump price.** Oil returned to its starting level for a while, but diesel did not.
+- **Diesel was hit harder than petrol**, which matters for anyone who moves goods.
 
 ## Keep in mind
 
