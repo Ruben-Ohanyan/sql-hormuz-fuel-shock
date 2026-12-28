@@ -1,0 +1,104 @@
+# What I found
+
+**From a narrow strait to the price on the pump.**
+
+![The 2026 shock in three steps: tankers, oil and EU diesel](hormuz_to_pump.png)
+
+I followed the 2026 shock in the order it travels: the sea, the oil market, the pump, and finally the people paying. Here is that story.
+
+## 1. The strait went quiet
+
+Before the shock, about **37 tankers a day** passed through the Strait of Hormuz. From 2 March, the average was **about 2**. That is a fall of **94%**.
+
+As late as the week of 14 December, traffic was still below one tanker a day.
+
+## 2. Oil doubled
+
+Brent crude averaged **$68.86** a barrel before the shock. By **7 April** it had reached **$138.21**, a rise of **101%**.
+
+## 3. The pumps followed quickly
+
+In the week of 9 March, diesel was already **20% more expensive** than before the shock in **8 EU countries**. By 23 March, that number was **22**.
+
+The pace was not the same everywhere. Hungary crossed the 20% line only in August, and Malta's price did not move at all.
+
+The EU average tells a slower story too. Oil peaked in early April, but EU diesel reached its highest point almost six months later, on **28 September**.
+
+## 4. Records fell
+
+**24 of 27 EU countries** paid their highest diesel price since at least 2005. The exceptions were Sweden, Spain and Malta.
+
+The Netherlands beat its old record by **€0.37 a litre**, and Poland by **€0.35**.
+
+## 5. Homes felt it too
+
+The shock did not stop at the road. In **Lithuania, Belgium and Croatia**, heating oil more than **doubled**.
+
+| Country | Highest rise in heating oil |
+|---|---|
+| Lithuania | 127% |
+| Belgium | 111% |
+| Croatia | 104% |
+
+*24 countries have heating oil data.*
+
+## 6. What it means for a business
+
+Picture a company with **100 trucks**, each using 3,000 litres of diesel a month.
+
+| Country | Extra cost per month |
+|---|---|
+| Denmark | €229,455 |
+| Belgium | €226,485 |
+| Poland | €111,540 |
+| Malta | €0 |
+
+The same fleet pays about twice as much extra in Denmark as in Poland.
+
+*Latest prices (26 October) compared with prices before the shock.*
+
+## 7. Recovery has been slow and uneven
+
+Prices have started to come down, but most countries have a long way to go.
+
+- **Poland** has recovered the most: **43%** of its diesel rise.
+- **Sweden** follows with **29%**, then **Germany** with **21%**.
+- **Finland** and **Slovakia** have recovered less than **2%**.
+
+Oil has moved faster. By 22 December, Brent was **33% below its peak**. By 26 October, EU diesel was only **4% below** its own.
+
+## 8. How it compares with earlier shocks
+
+| Shock | What happened | Oil rise | EU diesel rise |
+|---|---|---|---|
+| 1990 | Iraq invaded Kuwait | 141% | no data |
+| 2008 | Record oil price, then the financial crisis | 56% | 21% |
+| 2022 | Russia's full-scale invasion of Ukraine | 54% | 34% |
+| **2026** | **Hormuz tanker traffic collapsed** | **101%** | **42%** |
+
+In percentage terms, 1990 was a sharper oil shock. In dollars, 2026 was the largest of the four, at **$69 a barrel**. For EU diesel, it was the steepest of the three shocks with data.
+
+## 9. One country up close: Germany
+
+Latest 2026 prices compared with the January average:
+
+| Fuel | Change |
+|---|---|
+| Heating oil | +89% |
+| Diesel | +36% |
+| Petrol 95 | +21% |
+| LPG | +9% |
+
+Filling a 50-litre tank with diesel costs about **€31 more**. The same report can be run for any EU country and year.
+
+## What I take from this
+
+- **One narrow route matters.** A disruption far away reached European pumps within days.
+- **An EU average hides a lot.** Countries differed widely in how fast prices rose and how far they came back.
+- **Prices rise faster than they fall**, at least so far in this data.
+
+## Keep in mind
+
+- These results show what happened and when. They do not prove why each price moved: taxes, exchange rates and government measures are not in this data.
+- The data ends on different dates: tankers on 20 December, Brent on 22 December and EU pump prices on 26 October.
+- Unfamiliar words are explained in the [glossary](glossary.md). The queries behind every number are in [scripts/analytics](../scripts/analytics/).
