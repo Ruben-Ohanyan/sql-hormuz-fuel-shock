@@ -1,12 +1,13 @@
 # Naming Conventions
 
-How schemas, tables, views, columns and procedures are named in the **From Hormuz to the Pump** warehouse.
+How schemas, tables, views, columns, procedures and functions are named in the **From Hormuz to the Pump** warehouse.
 
 ## Contents
 1. [Ground rules](#ground-rules)
 2. [Tables and views](#tables-and-views)
 3. [Columns](#columns)
 4. [Stored procedures](#stored-procedures)
+5. [Functions](#functions)
 
 ---
 
@@ -77,3 +78,15 @@ Pattern: **`load_<layer>`**, stored in the schema of the layer it loads.
 | `silver.load_silver` | Cleans Bronze data and loads it into Silver |
 
 Gold has no load procedure. Its script, `ddl_gold.sql`, creates the dimension tables and the views.
+
+An analysis procedure follows the pattern **`get_<question>`** and lives in the Gold schema, such as `gold.get_country_report`.
+
+---
+
+## Functions
+
+Pattern: **`fn_<result>`**, named after the value it returns.
+
+| Function | What it returns |
+|---|---|
+| `gold.fn_extra_cost` | Extra cost of buying the same litres after the shock |
