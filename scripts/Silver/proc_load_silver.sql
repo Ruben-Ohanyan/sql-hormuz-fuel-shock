@@ -12,6 +12,9 @@ Script Purpose:
     - Flags the EU and EUR aggregates in the oil bulletin.
     The primary keys stop the load if a duplicate or a bad date appears.
 
+    The load runs in one transaction. If a step fails or loads no rows,
+    the previous data is kept and the error is raised.
+
 Parameters:
     None.
       This stored procedure does not accept any parameters or return any values.
@@ -27,8 +30,12 @@ GO
 CREATE OR ALTER PROCEDURE silver.load_silver AS
 BEGIN
     DECLARE @start_time DATETIME, @end_time DATETIME, @batch_start_time DATETIME, @batch_end_time DATETIME;
+    SET XACT_ABORT ON;    -- any error cancels the whole transaction
+
     BEGIN TRY
         SET @batch_start_time = GETDATE();
+        BEGIN TRANSACTION;    -- all tables load, or none do
+
         PRINT '================================================';
         PRINT 'Loading Silver Layer';
         PRINT '================================================';
@@ -54,6 +61,8 @@ BEGIN
             b.capacity_tanker, b.capacity_cargo, b.capacity
         FROM bronze.portwatch_chokepoint_transits AS b
         CROSS APPLY (SELECT TRY_CONVERT(DATE, b.transit_date, 111) AS transit_date) AS d;  -- YYYY/MM/DD
+        IF @@ROWCOUNT = 0
+            THROW 50001, 'No rows loaded into silver.portwatch_chokepoint_transits.', 1;
         SET @end_time = GETDATE();
         PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
         PRINT '>> -------------';
@@ -70,6 +79,8 @@ BEGIN
             b.price
         FROM bronze.market_brent_prices AS b
         CROSS APPLY (SELECT TRY_CONVERT(DATE, b.price_date, 23) AS price_date) AS d;      -- YYYY-MM-DD
+        IF @@ROWCOUNT = 0
+            THROW 50001, 'No rows loaded into silver.market_brent_prices.', 1;
         SET @end_time = GETDATE();
         PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
         PRINT '>> -------------';
@@ -91,9 +102,13 @@ BEGIN
             b.price_eur_per_litre
         FROM bronze.eu_oil_bulletin AS b
         CROSS APPLY (SELECT TRY_CONVERT(DATE, b.price_date, 23) AS price_date) AS d;
+        IF @@ROWCOUNT = 0
+            THROW 50001, 'No rows loaded into silver.eu_oil_bulletin.', 1;
         SET @end_time = GETDATE();
         PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
         PRINT '>> -------------';
+
+        COMMIT TRANSACTION;
 
         SET @batch_end_time = GETDATE();
         PRINT '==========================================';
@@ -102,12 +117,16 @@ BEGIN
         PRINT '==========================================';
     END TRY
     BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;    -- keep the previous data
+
         PRINT '==========================================';
         PRINT 'ERROR OCCURRED DURING LOADING SILVER LAYER';
         PRINT 'Error Message: ' + ERROR_MESSAGE();
         PRINT 'Error Number: ' + CAST(ERROR_NUMBER() AS NVARCHAR);
         PRINT 'Error State: ' + CAST(ERROR_STATE() AS NVARCHAR);
         PRINT '==========================================';
+        THROW;    -- report the failure to the caller
     END CATCH
 END;
 GO
