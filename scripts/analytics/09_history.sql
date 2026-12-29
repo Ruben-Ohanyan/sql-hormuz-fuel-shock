@@ -14,10 +14,15 @@ WITH events AS (
         ('2008 oil spike',    'Record oil price, then the global financial crisis',
          '2008-01-01', '2008-01-31', '2008-02-01', '2008-12-31'),
         ('2022 Ukraine war',  'Russia launched a full-scale invasion of Ukraine',
-         '2022-01-01', '2022-01-31', '2022-02-24', '2022-12-31'),
-        ('2026 Hormuz shock', 'Tanker traffic through the Strait of Hormuz collapsed',
-         '2026-01-05', '2026-03-01', '2026-03-02', '2026-12-31')
+         '2022-01-01', '2022-01-31', '2022-02-24', '2022-12-31')
     ) AS e (event_name, what_happened, before_from, before_to, event_from, event_to)
+
+    UNION ALL
+
+    -- 2026 dates come from the shared table
+    SELECT '2026 Hormuz shock', 'Tanker traffic through the Strait of Hormuz collapsed',
+           baseline_from, baseline_to, shock_from, CAST('2026-12-31' AS DATE)
+    FROM gold.ref_shock_dates
 ),
 oil AS (
     SELECT
