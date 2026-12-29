@@ -152,3 +152,9 @@ The Gold Layer is the business-level data representation, structured to support 
 | latest_date | DATE | Date of the most recent price. |
 | peak_change_pct | DECIMAL(10,2) | Change from baseline to peak, in percent. |
 | latest_change_pct | DECIMAL(10,2) | Change from baseline to latest price, in percent. |
+
+---
+
+## Known data issues
+
+Hungary's heating oil price is the same as its diesel price in all 43 weeks of 2026, and in almost every week since 2005. The same values are in the source file, so the loading scripts did not create them. Treat Hungary's heating oil figures as diesel prices, not as a separate heating oil market.
