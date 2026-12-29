@@ -35,9 +35,11 @@ Oil jumped in spring, fell back to about **$70** in late June, then climbed agai
 
 *Monthly averages of weekly values.*
 
-## 5. Oil came back, diesel did not
+## 5. Oil came back first
 
 In the week of 29 June, Brent averaged **$69.70**, close to the $68.86 before the shock. EU diesel was still **€1.72**, or **9% more** than before.
+
+This compares oil and diesel in the same week. Pump prices need time to react and oil rose again soon after, so part of the 9% may be **delay** rather than a lasting ("sticky") price. Separating the two needs a study of how long diesel usually takes to follow oil.
 
 ## 6. Diesel was hit harder than petrol
 
@@ -130,7 +132,7 @@ Filling a 50-litre tank with diesel costs about **€31 more**. The same report 
 ## What I take from this
 
 - **One peak does not tell the story.** The shock came in two waves.
-- **A cheaper barrel did not mean the old pump price.** Oil returned to its starting level for a while, but diesel did not.
+- **A cheaper barrel did not bring the old pump price at once.** Oil returned to its starting level for a short while, before diesel could.
 - **Diesel was hit harder than petrol**, which matters for anyone who moves goods.
 
 ## Keep in mind
