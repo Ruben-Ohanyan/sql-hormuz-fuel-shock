@@ -11,14 +11,32 @@ Script Purpose:
       Aggregates : agg_weekly_shock, agg_country_impact
 
 Period rule (by week, Monday start):
-    Baseline = weeks of 2026-01-05 to 2026-02-23
-    Shock    = weeks from 2026-03-02 onwards
+    The dates are stored once, in gold.ref_shock_dates.
+    Change them there, then run this script again.
 ===============================================================================
 */
 
 USE hormuz_to_pump;
 GO
 
+
+-- ============================================================================
+-- Reference: gold.ref_shock_dates  (one row: the dates used to compare)
+-- ============================================================================
+IF OBJECT_ID('gold.ref_shock_dates', 'U') IS NOT NULL
+    DROP TABLE gold.ref_shock_dates;
+GO
+
+CREATE TABLE gold.ref_shock_dates (
+    baseline_from  DATE NOT NULL,    -- first day of the normal period
+    baseline_to    DATE NOT NULL,    -- last day of the normal period
+    shock_from     DATE NOT NULL     -- first day of the shock
+);
+GO
+
+INSERT INTO gold.ref_shock_dates (baseline_from, baseline_to, shock_from)
+VALUES ('2026-01-05', '2026-03-01', '2026-03-02');
+GO
 
 -- ============================================================================
 -- Dimension: gold.dim_date  (a TABLE: one row per calendar day)
@@ -78,11 +96,12 @@ SELECT
     YEAR(full_date)  AS year_number,
     MONTH(full_date) AS month_number,
     CASE
-        WHEN week_start_date BETWEEN '2026-01-05' AND '2026-02-23' THEN 'Baseline'
-        WHEN week_start_date >= '2026-03-02' THEN 'Shock'
+        WHEN week_start_date BETWEEN r.baseline_from AND r.baseline_to THEN 'Baseline'
+        WHEN week_start_date >= r.shock_from THEN 'Shock'
         ELSE 'Before baseline'
     END AS period
-FROM weeks;
+FROM weeks
+CROSS JOIN gold.ref_shock_dates AS r;
 GO
 
 -- ============================================================================
