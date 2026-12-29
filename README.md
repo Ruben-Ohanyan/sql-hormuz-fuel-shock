@@ -98,7 +98,7 @@ The warehouse follows the medallion architecture in SQL Server.
 ├── docs/          Requirements, diagrams, catalog and glossary
 ├── scripts/
 │   ├── bronze/    Load the raw data
-│   ├── silver/    Clean and standardise
+│   ├── Silver/    Clean and standardise
 │   ├── gold/      Build the star schema
 │   └── analytics/ Answer the thirteen questions
 └── tests/         Data quality checks
