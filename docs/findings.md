@@ -63,6 +63,8 @@ The shock did not stop at the road. In **Lithuania, Belgium and Croatia**, heati
 
 *24 countries have heating oil data.*
 
+**Data note:** Hungary's heating oil price matches its diesel price in all 43 weeks of 2026, so it should not be read as a separate heating oil price.
+
 ## 9. What it means for a business
 
 Picture a company with **100 trucks**, each using 3,000 litres of diesel a month.
