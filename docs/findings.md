@@ -101,6 +101,19 @@ Oil has moved faster. By 22 December, Brent was **33% below its peak**. By 26 Oc
 
 In percentage terms, 1990 was a sharper oil shock. In dollars, 2026 was the largest of the four, at **$69 a barrel**. For EU diesel, it was the steepest of the three shocks with data.
 
+### Why each shock has its own "before"
+
+Each shock is compared with prices just before it began, not with one fixed date.
+
+| Shock | "Before" is the average of | Why |
+|---|---|---|
+| 1990 | July 1990 | The last month before the invasion of 2 August |
+| 2008 | January 2008 | There was no single trigger, so January is the chosen starting point |
+| 2022 | January 2022 | The last full month before the invasion of 24 February |
+| 2026 | 5 January to 1 March | The same eight weeks used throughout this project |
+
+The periods are not the same length, so I also tested eight weeks before every shock. EU diesel then rose about **22%** in 2008, **32%** in 2022 and **42%** in 2026, and oil about **57%**, **48%** and **101%**. The order for diesel does not change, and 2026 remains well above 2008 and 2022.
+
 ## 12. One country up close: Germany
 
 Latest 2026 prices compared with the January average:
