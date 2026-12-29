@@ -32,7 +32,7 @@ SELECT
     x.week_start_date AS date_reached,
     x.price AS price_on_that_date_eur,
     CAST(x.price - n.before_price AS DECIMAL(10,3)) AS difference_eur,
-    DATEDIFF(day, '2026-03-02', x.week_start_date) / 7 AS weeks_after_shock_start
+    DATEDIFF(day, (SELECT shock_from FROM gold.ref_shock_dates), x.week_start_date) / 7 AS weeks_after_shock_start
 FROM countries AS n
 LEFT JOIN crossed AS x
     ON x.country_name = n.country_name AND x.row_num = 1
