@@ -155,6 +155,18 @@ The Gold Layer is the business-level data representation, structured to support 
 
 ---
 
+## gold.ref_shock_dates
+
+One row with the dates used to compare prices before and during the shock.
+
+| Column | Type | Description |
+|---|---|---|
+| baseline_from | DATE | First day of the normal period (2026-01-05). |
+| baseline_to | DATE | Last day of the normal period (2026-03-01). |
+| shock_from | DATE | First day of the shock (2026-03-02). |
+
+---
+
 ## Known data issues
 
 Hungary's heating oil price is the same as its diesel price in all 43 weeks of 2026, and in almost every week since 2005. The same values are in the source file, so the loading scripts did not create them. Treat Hungary's heating oil figures as diesel prices, not as a separate heating oil market.
