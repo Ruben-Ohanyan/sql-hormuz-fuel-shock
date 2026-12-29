@@ -48,6 +48,7 @@ Gold names drop the source and use business terms. The prefix tells you the role
 | `dim_` | Dimension: describes things | `dim_date`, `dim_country` |
 | `fact_` | Fact: holds measurable events | `fact_pump_price`, `fact_brent_price` |
 | `agg_` | Aggregate: summarised results | `agg_weekly_shock`, `agg_country_impact` |
+| `ref_` | Reference: fixed values used by other objects | `ref_shock_dates` |
 
 ---
 
