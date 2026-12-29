@@ -8,6 +8,9 @@ Script Purpose:
     - Truncates the bronze tables before loading data.
     - Uses the `BULK INSERT` command to load data from csv Files to bronze tables.
 
+    The load runs in one transaction. If a step fails or loads no rows,
+    the previous data is kept and the error is raised.
+
 Parameters:
     None.
       This stored procedure does not accept any parameters or return any values.
@@ -27,8 +30,12 @@ GO
 CREATE OR ALTER PROCEDURE bronze.load_bronze AS
 BEGIN
     DECLARE @start_time DATETIME, @end_time DATETIME, @batch_start_time DATETIME, @batch_end_time DATETIME;
+    SET XACT_ABORT ON;    -- any error cancels the whole transaction
+
     BEGIN TRY
         SET @batch_start_time = GETDATE();
+        BEGIN TRANSACTION;    -- all tables load, or none do
+
         PRINT '================================================';
         PRINT 'Loading Bronze Layer';
         PRINT '================================================';
@@ -50,6 +57,8 @@ BEGIN
             CODEPAGE = '65001',          -- UTF-8
             TABLOCK
         );
+        IF @@ROWCOUNT = 0
+            THROW 50001, 'No rows loaded into bronze.portwatch_chokepoint_transits.', 1;
         SET @end_time = GETDATE();
         PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
         PRINT '>> -------------';
@@ -71,6 +80,8 @@ BEGIN
             CODEPAGE = '65001',
             TABLOCK
         );
+        IF @@ROWCOUNT = 0
+            THROW 50001, 'No rows loaded into bronze.market_brent_prices.', 1;
         SET @end_time = GETDATE();
         PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
         PRINT '>> -------------';
@@ -92,9 +103,13 @@ BEGIN
             CODEPAGE = '65001',
             TABLOCK
         );
+        IF @@ROWCOUNT = 0
+            THROW 50001, 'No rows loaded into bronze.eu_oil_bulletin.', 1;
         SET @end_time = GETDATE();
         PRINT '>> Load Duration: ' + CAST(DATEDIFF(second, @start_time, @end_time) AS NVARCHAR) + ' seconds';
         PRINT '>> -------------';
+
+        COMMIT TRANSACTION;
 
         SET @batch_end_time = GETDATE();
         PRINT '==========================================';
@@ -103,12 +118,16 @@ BEGIN
         PRINT '==========================================';
     END TRY
     BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;    -- keep the previous data
+
         PRINT '==========================================';
         PRINT 'ERROR OCCURRED DURING LOADING BRONZE LAYER';
         PRINT 'Error Message: ' + ERROR_MESSAGE();
         PRINT 'Error Number: ' + CAST(ERROR_NUMBER() AS NVARCHAR);
         PRINT 'Error State: ' + CAST(ERROR_STATE() AS NVARCHAR);
         PRINT '==========================================';
+        THROW;    -- report the failure to the caller
     END CATCH
 END;
 GO
