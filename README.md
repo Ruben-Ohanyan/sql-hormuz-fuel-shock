@@ -21,7 +21,7 @@ This project uses SQL to follow the 2026 crisis from the Strait of Hormuz to Eur
 | **Recovery** | Poland has recovered the most, giving back 43% of its diesel price rise. |
 | **History** | EU diesel rose 42%, more than in 2008 (21%) or 2022 (34%). |
 | **Two waves** | Oil jumped in spring, fell back in June and climbed again. |
-| **Sticky price** | When oil was back near $70, EU diesel was still 9% more expensive than before. |
+| **Diesel lagged** | When oil was briefly back near $70, EU diesel was still 9% above its earlier level. Part of this may be delay. |
 | **Diesel vs petrol** | Diesel rose more than petrol in 26 of 27 EU countries. |
 
 *"Before the shock" means the average from 5 January to 1 March 2026. Tanker data runs to 20 December, oil data to 22 December and pump prices to 26 October 2026. The fleet example assumes 3,000 litres per truck per month and compares the latest price with the price before the shock.*
@@ -98,7 +98,7 @@ The warehouse follows the medallion architecture in SQL Server.
 ├── docs/          Requirements, diagrams, catalog and glossary
 ├── scripts/
 │   ├── bronze/    Load the raw data
-│   ├── Silver/    Clean and standardise
+│   ├── silver/    Clean and standardise
 │   ├── gold/      Build the star schema
 │   └── analytics/ Answer the thirteen questions
 └── tests/         Data quality checks
