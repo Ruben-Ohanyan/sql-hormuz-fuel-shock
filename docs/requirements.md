@@ -25,7 +25,7 @@ All three arrive as CSV files.
 |---|---|---|
 | Bronze | Raw data, loaded as is | Tables |
 | Silver | Cleaned and standardised data | Tables |
-| Gold | Analysis-ready star schema | Dimension tables, fact and aggregate views |
+| Gold | Analysis-ready star schema | Dimension and reference tables, fact and aggregate views |
 
 ### Specifications
 - **Data quality**: Clean, standardise and test the data before anyone analyses it.
@@ -62,7 +62,7 @@ Measure how fast and how unevenly the Hormuz disruption reached European fuel pr
 | 9 | History | How does the 2026 shock compare with earlier crises for world oil and EU diesel prices? |
 | 10 | Country report | What happened to fuel prices in one EU country in one year? |
 | 11 | Two waves | How did oil and EU diesel prices move month by month in 2026? |
-| 12 | Sticky price | When oil fell back to its lowest, how much more expensive was EU diesel still? |
+| 12 | The price gap | When oil fell back to its lowest, how much more expensive was EU diesel still? |
 | 13 | Diesel and petrol | In which EU countries did diesel rise more than petrol? |
 
 ### Deliverables
