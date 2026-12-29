@@ -2,8 +2,9 @@ USE hormuz_to_pump;
 GO
 
 -- ============================================================================
--- Q12. THE STICKY PRICE: When oil fell back to its lowest, how much more expensive
---      was EU diesel still?
+-- Q12.  THE GAP: When oil fell back to its lowest, how much more expensive
+--       was EU diesel still?
+--       Same-week comparison: it does not separate a delay from a "sticky" price.
 -- ============================================================================
 WITH normal AS (
     SELECT
